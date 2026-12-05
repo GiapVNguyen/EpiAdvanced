@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Advanced Epidemiology Study Hub — Weeks 6–12</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">AE</div>
+        <div class="brand-text">
+          <span class="brand-title">Advanced Epidemiology</span>
+          <span class="brand-sub">Final Exam Hub · Weeks 6–12</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary sections">
+        <div class="nav-group">
+          <div class="nav-group-label">Study Workspace</div>
+          <button type="button" class="nav-link" data-route="dashboard" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">◈</span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-link" data-route="formulas">
+            <span class="nav-icon" aria-hidden="true">∑</span>
+            <span>Formula &amp; Decision Sheet</span>
+          </button>
+          <button type="button" class="nav-link" data-route="bank">
+            <span class="nav-icon" aria-hidden="true">❖</span>
+            <span>All-Weeks Question Bank</span>
+          </button>
+          <button type="button" class="nav-link" data-route="mock-exam">
+            <span class="nav-icon" aria-hidden="true">⏱</span>
+            <span>Timed Mock Exam</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Lectures (7 PDFs)</div>
+          <div id="lecture-nav-list"></div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="overall-readiness" id="sidebar-readiness">
+          <div class="readiness-row">
+            <span>Exam Readiness</span>
+            <strong id="sidebar-readiness-pct">0%</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="sidebar-readiness-bar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div class="breadcrumb" id="topbar-breadcrumb">Dashboard</div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="search-trigger" id="open-search-btn" aria-label="Search study hub (Ctrl+K)">
+            <span aria-hidden="true">⌕</span>
+            <span class="search-trigger-label">Search lectures, formulas, Q&amp;A…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn">
+            <span class="theme-opt theme-opt-to-dark">
+              <span aria-hidden="true">☾</span>
+              <span class="sr-only">Switch to dark theme</span>
+            </span>
+            <span class="theme-opt theme-opt-to-light">
+              <span aria-hidden="true">☀</span>
+              <span class="sr-only">Switch to light theme</span>
+            </span>
+          </button>
+
+          <button type="button" class="icon-btn" id="open-settings-btn" aria-label="Appearance and study progress settings">
+            <span aria-hidden="true">⚙</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="main-content" tabindex="-1">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Search Modal -->
+  <dialog id="search-dialog" class="modal-dialog search-dialog" closedby="any" aria-labelledby="search-dialog-title">
+    <div class="dialog-header">
+      <h1 id="search-dialog-title">Quick Search</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" value="close" aria-label="Close search">✕</button>
+      </form>
+    </div>
+    <div class="search-input-wrap">
+      <input type="search" id="search-input" placeholder="Search concepts, formulas, flashcards, MCQs, short answers…" autocomplete="off" autofocus>
+    </div>
+    <div class="search-results" id="search-results" role="region" aria-live="polite" aria-label="Search results"></div>
+  </dialog>
+
+  <!-- Original PDF Viewer Modal -->
+  <dialog id="pdf-dialog" class="modal-dialog pdf-dialog" closedby="any" aria-labelledby="pdf-dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="pdf-dialog-title">Lecture Slide PDF</h1>
+        <p class="dialog-sub" id="pdf-dialog-sub"></p>
+      </div>
+      <div class="dialog-actions">
+        <a id="pdf-open-tab" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noopener">Open in New Tab ↗</a>
+        <form method="dialog">
+          <button type="submit" class="icon-btn" value="close" aria-label="Close PDF viewer" autofocus>✕</button>
+        </form>
+      </div>
+    </div>
+    <div class="pdf-frame-wrap">
+      <iframe id="pdf-iframe" title="Original lecture slides PDF"></iframe>
+    </div>
+  </dialog>
+
+  <!-- Settings & Progress Modal -->
+  <dialog id="settings-dialog" class="modal-dialog settings-dialog" closedby="any" aria-labelledby="settings-dialog-title">
+    <div class="dialog-header">
+      <h1 id="settings-dialog-title">Settings &amp; Progress</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" value="close" aria-label="Close settings">✕</button>
+      </form>
+    </div>
+    <div class="settings-body">
+      <section class="settings-section">
+        <h2>Color Scheme</h2>
+        <p class="muted">Follows your OS preference by default. Choose an explicit override anytime.</p>
+        <div class="segmented-control" role="radiogroup" aria-label="Color scheme preference">
+          <label class="seg-option">
+            <input type="radio" name="theme-pref" value="system">
+            <span id="system-theme-label">System</span>
+          </label>
+          <label class="seg-option">
+            <input type="radio" name="theme-pref" value="light">
+            <span>Light</span>
+          </label>
+          <label class="seg-option">
+            <input type="radio" name="theme-pref" value="dark">
+            <span>Dark</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>Study Data &amp; Backup</h2>
+        <p class="muted">All flashcard ratings, MCQ history, short-answer notes, and mock exam scores are saved automatically in your browser's localStorage.</p>
+        <div class="settings-btn-row">
+          <button type="button" class="btn btn-secondary" id="export-progress-btn">Export Progress JSON</button>
+          <button type="button" class="btn btn-danger" id="reset-progress-btn">Reset All Progress</button>
+        </div>
+        <p class="status-msg" id="settings-status-msg" aria-live="polite"></p>
+      </section>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
