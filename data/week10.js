@@ -36,14 +36,49 @@ export const week10 = {
       bullets: [
         {
           text: '<strong>Temporal drift (MHS vs. CDC):</strong> Standardized laboratory pools detect systematic shifts over time (drift), which can then be statistically corrected.',
-          detailLabel: 'Explain Temporal Drift & MHS vs. CDC (Slides 13–14)',
+          detailLabel: 'Detailed Guide: Temporal Drift & MHS vs. CDC (Slides 13–14, Figs. 8-1 & 8-2)',
           detail:
-            '<p><strong>1. Standardized pools (Fig. 8-1):</strong> Pooled blood from participants (<em>phantom sample</em>) is split into identical aliquots sent periodically to both the study lab and a gold-standard lab (e.g., CDC) to monitor validity over time.</p>' +
-            '<p><strong>2. Temporal drift in MHS (Fig. 8-2):</strong> Study-lab cholesterol values were systematically lower than CDC values, with larger bias at the start than at the end—artificially flattening the true downward population trend.</p>' +
-            '<p><strong>3. Statistical correction:</strong> Once drift magnitude is quantified against the CDC standard across time, statistical calibration estimates corrected values.</p>'
+            '<div><div class="nd-step">1. Standardized Laboratory Pools (Slide 13 · Figure 8-1)</div>' +
+            '<ul>' +
+            '<li>In multi-year studies (e.g., serum cholesterol tracking), instruments, reagent lots, or technicians can shift over time.</li>' +
+            '<li>A small volume of blood from several participants is combined into a <strong>standardized pool (phantom sample)</strong> and split into two identical <strong>aliquots</strong>: <em>Aliquot 1</em> goes blindly to the <strong>study lab</strong>; <em>Aliquot 2</em> goes to a <strong>gold-standard lab</strong> (e.g., CDC).</li>' +
+            '<li>Repeating this periodically throughout the study monitors laboratory <strong>validity</strong> over time.</li>' +
+            '</ul></div>' +
+            '<div><div class="nd-step">2. Temporal Drift in the Minnesota Heart Survey (Slide 14 · Figure 8-2)</div>' +
+            '<ul>' +
+            '<li><strong>Temporal drift</strong> occurs when systematic error (bias) between the study lab and gold standard is <em>not constant</em>, but shifts over time.</li>' +
+            '<li>In MHS, study-lab cholesterol values were systematically <strong>lower than CDC values</strong>, and the gap (bias) was <strong>much larger at the start than at the end</strong> of the study.</li>' +
+            '<li><strong>Why it matters:</strong> While true (CDC) population cholesterol declined steeply over time, MHS observed values appeared much flatter—underestimating the true downward time trend.</li>' +
+            '</ul></div>' +
+            '<div><div class="nd-step">3. Statistical Correction</div>' +
+            '<ul>' +
+            '<li>Because standardized pools quantify the exact bias at each time point against the CDC reference, statistical calibration equations can estimate <strong>corrected values</strong> and restore the true population trend.</li>' +
+            '</ul></div>' +
+            '<div class="nd-takeaway"><strong>Exam Short-Answer Takeaway:</strong> <em>In longitudinal studies, standardized laboratory pools (phantom samples split between the study lab and a gold-standard lab such as the CDC) monitor validity over time. In the Minnesota Heart Survey (MHS), study-lab cholesterol values were systematically lower than CDC values, with larger bias at the start than at the end—a time-varying systematic shift (temporal drift) that distorts observed trends. Once quantified against the standard, statistical techniques can estimate corrected values.</em></div>'
         },
         '<strong>Four Limitations of Questionnaire Validity Studies:</strong> (1) The "gold standard" itself may not be completely valid; (2) Willing volunteers may not be representative; (3) Small sample size causes statistical imprecision; (4) Differences in sociodemographics/health awareness limit generalizability.',
-        '<strong>Three Sources of Variability in Reliability Studies:</strong> (1) <em>Within-observer / within-method</em> (same technician, same technique, same sample twice); (2) <em>Between-observer / between-method</em> (different technicians or different assays on same sample); (3) <em>Within-individual physiologic/behavioral variability</em> (must be evaluated with repeated samples from real individuals, whereas lab variability can be evaluated using <strong>phantom samples</strong>).'
+        {
+          text: '<strong>Three Sources of Variability in Reliability Studies:</strong> (1) <em>Within-observer / within-method</em> (same technician, same technique, same sample twice); (2) <em>Between-observer / between-method</em> (different technicians or different assays on same sample); (3) <em>Within-individual physiologic/behavioral variability</em> (must be evaluated with repeated samples from real individuals, whereas lab variability can be evaluated using <strong>phantom samples</strong>).',
+          detailLabel: 'Detailed Guide: Sources of Variability & Study Design (Slides 17–19, Figs. 8-3 & 8-4)',
+          detail:
+            '<div><div class="nd-step">1. Observer / Method Imprecision (Slide 17)</div>' +
+            '<ul>' +
+            '<li><strong>Within-observer (intra-observer) / within-method variability:</strong> Variation when the <strong>same</strong> technician measures the same sample twice using the <strong>same</strong> technique (typically at different times, $t_1$ vs. $t_2$).</li>' +
+            '<li><strong>Between-observer (inter-observer) / between-method variability:</strong> Variation when <strong>two or more different</strong> technicians measure the same sample using the same assay (same time), OR when the same technician uses <strong>different</strong> assays.</li>' +
+            '</ul></div>' +
+            '<div><div class="nd-step">2. Within-Individual Variability & Misclassification (Slide 18 · Figure 8-3)</div>' +
+            '<ul>' +
+            '<li>Reflects natural physiologic or behavioral fluctuations within a person over time (e.g., blood pressure, diet, habits).</li>' +
+            '<li><strong>Figure 8-3 example:</strong> Participant A is truly <em>hypertensive</em> (usual average SBP = 154 mmHg, above the 140 mmHg cutoff) and Participant B is truly <em>normotensive</em> (average SBP = 115 mmHg).</li>' +
+            '<li><strong>Danger:</strong> Measuring at a single unlucky time point causes <strong>misclassification</strong>—Participant A dips below 140 mmHg (misclassified as normotensive) and even reads <em>lower</em> than Participant B!</li>' +
+            '</ul></div>' +
+            '<div><div class="nd-step">3. Reliability Study Design: Real Subjects vs. Phantom Samples (Slide 19 · Figure 8-4)</div>' +
+            '<ul>' +
+            '<li><strong>Within-individual variability</strong> <em>cannot</em> be measured with phantom samples—it requires collecting <strong>repeated samples from real individuals</strong> separated by time $x$ (1st collection vs. replicate collection).</li>' +
+            '<li><strong>Laboratory variability</strong> is assessed by splitting one <strong>phantom sample</strong> into three identical aliquots: <em>Aliquot 1.1</em> (study lab at $t_1$), <em>Aliquot 1.2</em> (<strong>same lab</strong> at later time $t_2$ → <strong>within-lab variability</strong>), and <em>Aliquot 1.3</em> (<strong>different lab</strong> → <strong>between-lab variability</strong>).</li>' +
+            '</ul></div>' +
+            '<div class="nd-takeaway"><strong>Exam Short-Answer Takeaway:</strong> <em>Reliability studies partition measurement error into three sources: within-observer/within-method variability (same technician/technique repeated over time), between-observer/between-method variability (different technicians or assays), and within-individual physiologic/behavioral variability (which can cause misclassification from a single reading, as in SBP). Laboratory variability can be evaluated using split blinded phantom samples (aliquots sent to the same lab later or a different lab), whereas within-individual variability must be evaluated using repeated samples from real individuals over time.</em></div>'
+        }
       ]
     },
     {
