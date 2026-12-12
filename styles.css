@@ -763,6 +763,10 @@ html, body {
   font-size: 0.94rem;
 }
 
+.note-list + .table-wrapper {
+  margin-block-start: 1rem;
+}
+
 /* Inline progressive disclosure (<details>) inside Study Notes */
 details.note-disclosure {
   margin-block-start: 0.45rem;

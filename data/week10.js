@@ -83,6 +83,29 @@ export const week10 = {
     },
     {
       heading: '3. Indices for Categorical Data (Validity & Reliability)',
+      bullets: [
+        {
+          text: '<strong>Validity depends on the distribution of severity (Slide 24 · Figure 8-5):</strong> Even with the exact same test and cutoff (e.g., SBP $\\ge 140\\text{ mmHg}$), sensitivity varies substantially depending on the disease severity spectrum among true positives.',
+          detailLabel: 'Detailed Guide: Severity Distribution & Sensitivity (Slide 24, Fig. 8-5)',
+          detail:
+            '<div><div class="nd-step">1. Core Setup (Figure 8-5)</div>' +
+            '<ul>' +
+            '<li>The <strong>same diagnostic test</strong> and the <strong>same cutoff</strong> (e.g., systolic blood pressure $\\ge 140\\text{ mmHg}$ for hypertension) are applied to two different populations.</li>' +
+            '<li>The dashed curve represents <strong>True Negatives</strong> (non-diseased); the solid curve represents <strong>True Positives</strong> (diseased) distributed along the severity axis (X-axis).</li>' +
+            '</ul></div>' +
+            '<div><div class="nd-step">2. Wide vs. Narrow Spectrum of Severity Among True Positives</div>' +
+            '<ul>' +
+            '<li><strong>Wide spectrum (Top panel — includes many severe/advanced cases, e.g., hospital patients):</strong> Most diseased individuals lie far to the right of the $140\\text{ mmHg}$ cutoff → only a tiny overlap falls below the cutoff → <strong>Few false negatives → High sensitivity</strong>.</li>' +
+            '<li><strong>Narrow spectrum (Bottom panel — mostly mild/borderline cases near the cutoff, e.g., community screening):</strong> The diseased distribution clusters tightly right around the cutoff line → a large fraction falls below the cutoff → <strong>Many false negatives → Low sensitivity</strong>.</li>' +
+            '</ul></div>' +
+            '<div><div class="nd-step">3. Epidemiologic Implication (Spectrum Effect / Generalizability)</div>' +
+            '<ul>' +
+            '<li>Sensitivity is <strong>not a fixed universal property</strong> of a test—it depends on the severity mix of the tested population.</li>' +
+            '<li>A test validated in a tertiary hospital (many severe cases → high sensitivity) will often show <strong>much lower sensitivity</strong> when deployed in general-population screening (mostly early or mild cases).</li>' +
+            '</ul></div>' +
+            '<div class="nd-takeaway"><strong>Exam Short-Answer Takeaway:</strong> <em>Test validity—specifically sensitivity—depends on the severity distribution (spectrum) of disease among true positives, even when the exact same test and cutoff (e.g., SBP $\\ge 140\\text{ mmHg}$) are used. When true positives span a wide spectrum including many severe cases (e.g., hospital settings), few diseased individuals fall below the cutoff, yielding few false negatives and high sensitivity. When true positives have a narrow, mild/borderline spectrum clustered near the cutoff (e.g., community screening), many fall below the cutoff, resulting in many false negatives and low sensitivity.</em></div>'
+        }
+      ],
       table: {
         caption: 'Categorical Validity & Reliability Indices',
         headers: ['Index', 'Measures', 'Formula / Key Concept', 'Main Limitation / Caveat'],
