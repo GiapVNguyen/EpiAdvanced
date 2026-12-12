@@ -34,7 +34,14 @@ export const week10 = {
     {
       heading: '2. Validity Studies vs. Reliability Studies',
       bullets: [
-        '<strong>Temporal drift (MHS vs. CDC, Slides 13–14):</strong> Standardized laboratory pools (phantom samples split into aliquots for the study lab vs. a gold-standard lab like the CDC) monitor validity over time. In the <em>Minnesota Heart Survey (MHS)</em>, study-lab cholesterol values were systematically lower than CDC values, with larger bias at the start than at the end—a time-varying systematic shift (<strong>temporal drift</strong>) that artificially flattens observed population trends. Once quantified against the standard, statistical calibration can estimate corrected values.',
+        {
+          text: '<strong>Temporal drift (MHS vs. CDC):</strong> Standardized laboratory pools detect systematic shifts over time (drift), which can then be statistically corrected.',
+          detailLabel: 'Explain Temporal Drift & MHS vs. CDC (Slides 13–14)',
+          detail:
+            '<p><strong>1. Standardized pools (Fig. 8-1):</strong> Pooled blood from participants (<em>phantom sample</em>) is split into identical aliquots sent periodically to both the study lab and a gold-standard lab (e.g., CDC) to monitor validity over time.</p>' +
+            '<p><strong>2. Temporal drift in MHS (Fig. 8-2):</strong> Study-lab cholesterol values were systematically lower than CDC values, with larger bias at the start than at the end—artificially flattening the true downward population trend.</p>' +
+            '<p><strong>3. Statistical correction:</strong> Once drift magnitude is quantified against the CDC standard across time, statistical calibration estimates corrected values.</p>'
+        },
         '<strong>Four Limitations of Questionnaire Validity Studies:</strong> (1) The "gold standard" itself may not be completely valid; (2) Willing volunteers may not be representative; (3) Small sample size causes statistical imprecision; (4) Differences in sociodemographics/health awareness limit generalizability.',
         '<strong>Three Sources of Variability in Reliability Studies:</strong> (1) <em>Within-observer / within-method</em> (same technician, same technique, same sample twice); (2) <em>Between-observer / between-method</em> (different technicians or different assays on same sample); (3) <em>Within-individual physiologic/behavioral variability</em> (must be evaluated with repeated samples from real individuals, whereas lab variability can be evaluated using <strong>phantom samples</strong>).'
       ]

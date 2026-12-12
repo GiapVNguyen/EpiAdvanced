@@ -528,6 +528,21 @@ function renderDashboard(container) {
 // Shared Component Renderers (Tables, Flashcards, MCQs, Short Answers, Calcs)
 // ============================================================================
 
+function renderNoteBulletHtml(bullet) {
+  if (typeof bullet === 'string') {
+    return `<li>${bullet}</li>`;
+  }
+  return `
+    <li>
+      <div>${bullet.text}</div>
+      <details class="note-disclosure">
+        <summary>${escapeHtml(bullet.detailLabel || 'Show detailed explanation')}</summary>
+        <div class="note-disclosure-body">${bullet.detail}</div>
+      </details>
+    </li>
+  `;
+}
+
 function renderResponsiveTableHtml(table, idPrefix) {
   const captionId = `${idPrefix}-cap`;
   return `
@@ -1108,7 +1123,7 @@ function renderLecture(container, week) {
                 (sec, idx) => `
               <section class="card note-section">
                 <h2>${escapeHtml(sec.heading)}</h2>
-                ${sec.bullets ? `<ul class="note-list">${sec.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>` : ''}
+                ${sec.bullets ? `<ul class="note-list">${sec.bullets.map(renderNoteBulletHtml).join('')}</ul>` : ''}
                 ${sec.table ? renderResponsiveTableHtml(sec.table, `${week.id}-tbl-${idx}`) : ''}
               </section>
             `
@@ -1838,8 +1853,9 @@ function renderMockExam(container) {
 const searchIndex = [];
 for (const w of weeks) {
   for (const sec of w.sections) {
+    const bulletTexts = (sec.bullets || []).map((b) => (typeof b === 'string' ? b : `${b.text} ${b.detail || ''}`));
     const body = [
-      ...(sec.bullets || []),
+      ...bulletTexts,
       ...(sec.table ? [sec.table.caption, ...sec.table.rows.flat()] : []),
     ]
       .map(stripHtml)

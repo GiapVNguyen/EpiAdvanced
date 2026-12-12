@@ -763,6 +763,81 @@ html, body {
   font-size: 0.94rem;
 }
 
+/* Inline progressive disclosure (<details>) inside Study Notes */
+details.note-disclosure {
+  margin-block-start: 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+}
+
+details.note-disclosure > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5ch;
+  padding: 0.42rem 0.72rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+details.note-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.note-disclosure > summary::before {
+  content: "";
+  inline-size: 0.95em;
+  block-size: 0.95em;
+  flex-shrink: 0;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+details.note-disclosure[open] > summary::before {
+  rotate: 0deg;
+}
+
+details.note-disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.note-disclosure:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.note-disclosure > summary::before {
+    transition: rotate 0.2s ease;
+  }
+  details.note-disclosure::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.note-disclosure-body {
+  padding: 0.2rem 0.85rem 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  border-block-start: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.note-disclosure-body p {
+  margin: 0.4rem 0 0;
+}
+
 /* Responsive Table Pattern */
 .table-wrapper {
   overflow: auto;
