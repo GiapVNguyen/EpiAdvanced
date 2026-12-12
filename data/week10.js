@@ -34,7 +34,7 @@ export const week10 = {
     {
       heading: '2. Validity Studies vs. Reliability Studies',
       bullets: [
-        '<strong>Temporal drift (MHS vs. CDC):</strong> Standardized laboratory pools detect systematic shifts over time (drift), which can then be statistically corrected.',
+        '<strong>Temporal drift (MHS vs. CDC, Slides 13–14):</strong> Standardized laboratory pools (phantom samples split into aliquots for the study lab vs. a gold-standard lab like the CDC) monitor validity over time. In the <em>Minnesota Heart Survey (MHS)</em>, study-lab cholesterol values were systematically lower than CDC values, with larger bias at the start than at the end—a time-varying systematic shift (<strong>temporal drift</strong>) that artificially flattens observed population trends. Once quantified against the standard, statistical calibration can estimate corrected values.',
         '<strong>Four Limitations of Questionnaire Validity Studies:</strong> (1) The "gold standard" itself may not be completely valid; (2) Willing volunteers may not be representative; (3) Small sample size causes statistical imprecision; (4) Differences in sociodemographics/health awareness limit generalizability.',
         '<strong>Three Sources of Variability in Reliability Studies:</strong> (1) <em>Within-observer / within-method</em> (same technician, same technique, same sample twice); (2) <em>Between-observer / between-method</em> (different technicians or different assays on same sample); (3) <em>Within-individual physiologic/behavioral variability</em> (must be evaluated with repeated samples from real individuals, whereas lab variability can be evaluated using <strong>phantom samples</strong>).'
       ]
@@ -125,8 +125,8 @@ export const week10 = {
     {
       id: 'w10-fc3',
       front: 'What was observed in the Minnesota Heart Survey (MHS) vs. CDC standardized cholesterol pool validity study?',
-      back: 'MHS values were systematically lower than CDC standard values, and the discrepancy was larger at the start than at the end of the study—illustrating temporal "drift" that can be estimated and statistically corrected.',
-      slide: 'Slide 14'
+      back: 'Using standardized pooled phantom samples split between the study lab and CDC gold-standard lab, MHS cholesterol values were systematically lower than CDC values, with larger bias at the start than at the end—illustrating temporal "drift" (which flattens observed time trends) that can be quantified and statistically corrected.',
+      slide: 'Slides 13–14'
     },
     {
       id: 'w10-fc4',
