@@ -106,9 +106,9 @@ export const week12 = {
     },
     {
       id: 'w12-fc5',
-      front: 'List the 6 Hill’s guidelines for causality presented in Chapter 10.',
-      back: '1. Experimental evidence\n2. Temporality\n3. Strength of the association\n4. Dose-response (graded pattern)\n5. Biologic plausibility\n6. Consistency',
-      slide: 'Slide 15'
+      front: 'Explain the 6 Hill’s guidelines for causality in Chapter 10 with a brief example for each.',
+      back: '1. Experimental evidence: RCTs minimize bias/confounding (e.g., Finnish smokers beta-carotene/alpha-tocopherol trial showed pills did not prevent lung cancer).\n2. Temporality (ONLY necessary criterion): Exposure precedes disease (caveat: reverse causality in long subclinical diseases like CLL/chronic renal disease).\n3. Strength of association: Stronger RR harder to explain by confounding (e.g., active smoking→lung cancer vs. passive smoking→CHD RR=1.1–1.5, yet high prevalence still yields ~13% PAF).\n4. Dose-response: Graded risk across levels—monotonic (smoking→lung cancer; birth weight→leukemia), J-shaped (alcohol→CVD), or threshold (Framingham relative weight→stroke).\n5. Biologic plausibility: Fits biological laws (supported: J-shaped alcohol via HDL/coagulation/BP; limitation: Snow’s cholera lacked plausibility then).\n6. Consistency: Similar results across diverse studies (caveat: shared bias/publication bias can fake consistency; inconsistency does not disprove causality).',
+      slide: 'Slides 15–20, 40'
     },
     {
       id: 'w12-fc6',
@@ -163,6 +163,42 @@ export const week12 = {
       front: 'Define Translational Epidemiology and summarize the ACS PSA screening guideline update from 2016 to Nov 2026.',
       back: 'Translational epidemiology: effective transfer of new epidemiologic knowledge into population-wide and individual-level disease control programs/policies.\nACS PSA screening: 2016 = Grade C (informed decision-making after discussing risks/benefits); Nov 2026 update = Grade B (moderate-certainty evidence; recommends screening every 2 years for average-risk men aged 50–69 after discussing benefits and harms).',
       slide: 'Slides 35–38'
+    },
+    {
+      id: 'w12-fc15',
+      front: 'Explain Hill’s guidelines #1–3 (Experimental evidence, Temporality, Strength) with textbook examples & caveats.',
+      back: '• Experimental evidence: Gold standard against confounding, but often infeasible (social class) or unethical (harmful exposures). Example: Finnish smokers trial found beta-carotene/alpha-tocopherol pills did not prevent lung cancer—cannot overgeneralize to natural dietary intake.\n• Temporality: Only strictly necessary guideline; if violated, causality is ruled out. Caveat: Reverse causality in insidious diseases (e.g., undiagnosed chronic disease causing appetite loss → diet change).\n• Strength: Stronger RR resists confounding (active smoking→lung cancer vs. passive smoking→CHD, RR=1.1–1.5). Caveat: Weak associations can still be causal and impactful if prevalent (passive smoking P=26%, RR=1.2–1.3 → PAF ≈ 13%).',
+      slide: 'Slide 15 & Ch. 10 §10.2.4'
+    },
+    {
+      id: 'w12-fc16',
+      front: 'What are the 3 causal dose-response patterns in Hill’s guideline #4 (Fig. 10-5), with textbook examples and one caveat?',
+      back: '1. Monotonic / linear: Smoking & lung cancer; birth weight & childhood leukemia (8 studies, Fig. 10-6); resting heart rate & CVD.\n2. J-shaped: Alcohol & CVD mortality (low intake protective via ↑HDL, ↓platelet activation, antioxidants; high intake ↑BP).\n3. Threshold: Framingham Study relative weight & atherothrombotic brain infarction in men aged 50–59 (risk rises only at high weight, Fig. 10-7).\n(Also dose-independent: allergies.)\nCaveat: Confounding or misclassification can create a spurious dose-response (e.g., alcohol→lung cancer confounded by graded smoking).',
+      slide: 'Slides 16–18 & Ch. 10 §10.2.4'
+    },
+    {
+      id: 'w12-fc17',
+      front: 'Why did Szklo & Nieto omit 3 of Hill’s original 9 criteria (Coherence, Specificity, Analogy) from Chapter 10?',
+      back: '1. Coherence: Hard to distinguish from biological plausibility.\n2. Specificity: Inconsistent with modern knowledge—one agent causes multiple diseases (e.g., smoking) and one disease has multiple causes.\n3. Analogy: Too subjective ("handicapped by the inventive imagination of scientists who can find analogies everywhere").',
+      slide: 'Ch. 10 §10.2.4 (p. 455)'
+    },
+    {
+      id: 'w12-fc18',
+      front: 'List ALL 7 reasons why causal associations may NOT appear consistent across studies (Ch. 10 Homework).',
+      back: '1. Differences in exposure circumstances (duration/level — e.g., estrogen therapy duration & breast cancer).\n2. Differences in timing vs. latency/incubation period (Fig. 10-8 — e.g., WHI first 3 yrs showed no breast cancer link).\n3. Differences in design & analytic strategies (confounders adjusted, variable definitions/broad "yes/no" smoking, power, follow-up).\n4. Differences in distribution of a component cause / effect modifier (Fig. 10-9 — "drowning of susceptibles").\n5. Differences in stage of natural history of disease (Figs. 10-10/11 — Seven Countries smoking; WHI older vs. observational younger women).\n6. Differences in intervention effectiveness / context (e.g., Montreal needle exchange program for HIV).\n7. Differences in within-population variability of the risk factor (Fig. 10-12 — salt intake & BP within vs. across countries).',
+      slide: 'Slides 21, 40 & Ch. 10 §10.2.4'
+    },
+    {
+      id: 'w12-fc19',
+      front: 'How do (1) latency period and (2) component-cause distribution ("drowning of susceptibles") make causal associations appear inconsistent?',
+      back: '• Latency / incubation period (Fig. 10-8): Studies conducted before minimum latency passes cannot detect a causal effect (e.g., WHI trial saw no estrogen+progestin–breast cancer link in the first 3 years; dyestuff bladder cancer; atomic-bomb leukemia).\n• Component cause / effect modifier (Fig. 10-9): When interaction exists (e.g., RR=3.0 if gene Z+ vs. 1.0 if Z−), pooled main-effect RR drops as Z+ prevalence falls ("drowning of susceptibles": 100%→3.0, 50%→2.0, 10%→1.2, 0%→1.0). Examples: Smoking→cirrhosis in HBV carriers (RR=9.0 in drinkers vs. 1.9 in nondrinkers); education→hs-cTnT seen in Black but not White participants.',
+      slide: 'Slide 21 & Ch. 10 (pp. 451–453)'
+    },
+    {
+      id: 'w12-fc20',
+      front: 'How do (1) stage of natural history, (2) intervention effectiveness, and (3) risk-factor variability make causal associations appear inconsistent?',
+      back: '• Natural history stage (Figs. 10-10/11): Risk factors act differently at early vs. late stages. Examples: Seven Countries Study—heavy smoking strongly raised CHD in Northern Europe (advanced plaques) but barely in former Yugoslavia (early lesions); WHI older women (late vessels → harm from hormone therapy) vs. younger observational users (<10 yrs post-menopause → favorable).\n• Intervention effectiveness (context-specific): Unlike efficacy, field effectiveness depends on acceptance/logistics (e.g., Montreal needle exchange program showed paradoxical negative effectiveness for HIV due to high-risk selection & insufficient needles).\n• Risk-factor variability (Fig. 10-12): Narrow within-population exposure range hides real effects (salt intake vs. hypertension null in single-country individual studies, but strongly positive in ecological cross-country studies).',
+      slide: 'Slide 21 & Ch. 10 (pp. 453–455)'
     }
   ],
   mcqs: [
@@ -363,6 +399,33 @@ export const week12 = {
         'Defines Translational Epidemiology and connects to policy/guideline implementation'
       ],
       slide: 'Slides 29, 35–39'
+    },
+    {
+      id: 'w12-sa7',
+      question: '[Ch. 10 Homework] Explain Hill’s six guidelines for causality covered in Chapter 10 using concrete epidemiologic examples and key caveats.',
+      modelAnswer: '1. Experimental evidence: Randomized trials best control confounding/bias, though often unethical or infeasible (e.g., social class); e.g., the Finnish smokers trial showed beta-carotene/alpha-tocopherol pills did not prevent lung cancer, highlighting caution against overgeneralizing pill trials to whole diets.\n2. Temporality: Exposure must precede disease—the ONLY strictly necessary criterion; hard to establish in long subclinical diseases due to reverse causality (e.g., undiagnosed chronic disease causing appetite loss and diet change).\n3. Strength of association: Larger RRs are harder to explain by confounding (e.g., active smoking → lung cancer vs. passive smoking → CHD, RR=1.1–1.5), though weak associations can still be causal and have substantial PAF if prevalent (passive smoking ~13% PAF).\n4. Dose-response: Graded risk across exposure levels—monotonic (smoking→lung cancer; birth weight→childhood leukemia across 8 studies), J-shaped (alcohol→CVD mortality), or threshold (Framingham relative weight→brain infarction in men 50–59); caveat: confounding/misclassification can mimic a gradient.\n5. Biologic plausibility: Consistency with biological laws (e.g., J-shaped alcohol–CVD explained by HDL, coagulation, BP), but limited by current knowledge (John Snow’s cholera lacked plausibility before germ theory).\n6. Consistency: Replicability across diverse studies strengthens inference (basis for meta-analysis), though shared bias/publication bias can create false consistency, and lack of consistency does not disprove causality.',
+      rubric: [
+        'Explains all 6 guidelines: Experimental evidence, Temporality, Strength, Dose-response, Biologic plausibility, Consistency',
+        'Identifies Temporality as the only strictly necessary criterion (and notes reverse causality)',
+        'Provides concrete examples for each guideline (e.g., Finnish trial, smoking/passive smoking, birth weight/alcohol/Framingham, John Snow)',
+        'Notes key caveats (weak RR high PAF; confounded dose-response; Snow/plausibility limit; shared bias/publication bias in consistency)'
+      ],
+      slide: 'Slides 15–20, 40'
+    },
+    {
+      id: 'w12-sa8',
+      question: '[Ch. 10 Homework] Explain the seven reasons why truly causal associations may NOT appear consistent across epidemiologic studies, giving an example for each.',
+      modelAnswer: '1. Differences in specific circumstances of exposure (duration/intensity): Earlier studies of estrogen replacement therapy and breast cancer failed to capture duration accurately.\n2. Differences in timing relative to latency/incubation period (Fig. 10-8): Studies conducted before minimum latency passes cannot detect the effect (e.g., WHI trial saw no estrogen+progestin–breast cancer link in the first 3 years).\n3. Differences in design and analytic strategies: Confounders adjusted, accuracy of definitions, study power, follow-up length, or coarse categories (e.g., binary smoking "yes/no" hiding intensity differences).\n4. Differences in distribution of a component cause / effect modifier (Fig. 10-9, "drowning of susceptibles"): Varying prevalence of an effect modifier changes the pooled main-effect RR (e.g., smoking→cirrhosis in HBV carriers has RR=9.0 in drinkers vs. 1.9 in nondrinkers; education→hs-cTnT seen in Black but not White participants).\n5. Differences in stage of natural history of disease (Figs. 10-10/11): Risk factors act differently across disease stages (e.g., Seven Countries Study: smoking strongly linked to CHD in Northern Europe [late plaques] but barely in former Yugoslavia [early lesions]; WHI older women vs. younger observational hormone-therapy users).\n6. Differences in intervention effectiveness (context-specific): Real-world field effectiveness varies with compliance/logistics (e.g., Montreal needle exchange program showed paradoxical negative effectiveness for HIV due to high-risk selection and inadequate needle supply).\n7. Differences in variability of the risk factor (Fig. 10-12): Narrow within-population exposure range hides causal effects (salt intake & hypertension inconsistent in individual single-country studies, but strongly correlated across countries in ecological studies).',
+      rubric: [
+        '1. Exposure circumstances (duration/level — e.g., estrogen therapy duration)',
+        '2. Latency/incubation period timing (e.g., WHI first 3 yrs, atomic bomb leukemia)',
+        '3. Design & analytic strategies (confounders, definitions, power, follow-up, broad yes/no categories)',
+        '4. Component cause / effect modifier distribution ("drowning of susceptibles" — e.g., HBV+alcohol+smoking or gene Z)',
+        '5. Stage of natural history (e.g., Seven Countries Northern Europe vs. Yugoslavia; WHI vs. observational HRT)',
+        '6. Intervention effectiveness / context specificity (e.g., Montreal needle exchange program or vaccine cold chain)',
+        '7. Within-population risk-factor variability (e.g., salt intake & BP individual vs. ecological cross-country)'
+      ],
+      slide: 'Slides 21, 40 & Ch. 10 §10.2.4'
     }
   ],
   calculations: [
